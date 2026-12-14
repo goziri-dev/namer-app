@@ -42,18 +42,58 @@ class MyHomePage extends StatelessWidget {
     var wordState = context.watch<WordState>();
 
     return Scaffold(
-      body: Column(
-        crossAxisAlignment: .start,
-        children: [
-          Text('A random AWESOME idea'),
-          Text(wordState.current.asPascalCase),
-          ElevatedButton(
-            onPressed: () {
-              wordState.getNext();
-            },
-            child: Text('Next'),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BigCard(pair: wordState.current),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                wordState.getNext();
+              },
+              child: Text('Next'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class BigCard extends StatelessWidget {
+  const BigCard({super.key, required this.pair});
+
+  final WordPair pair;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.displayMedium!.copyWith(
+      color: theme.colorScheme.onPrimary,
+    );
+
+    return Card(
+      color: theme.colorScheme.primary,
+      elevation: 10,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Text.rich(
+          TextSpan(
+            style: style,
+            children: [
+              TextSpan(
+                text: pair.first,
+                style: const TextStyle(fontWeight: FontWeight.w300),
+              ),
+              TextSpan(
+                text: pair.second,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
           ),
-        ],
+          semanticsLabel: '${pair.first} ${pair.second}',
+        ),
       ),
     );
   }
