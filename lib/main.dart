@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() {
+  // instruct flutter to run the root widget defined in MyApp
   runApp(const MyApp());
 }
 
@@ -11,8 +12,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => MyAppState(),
+    return MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => WordState())],
       child: MaterialApp(
         title: 'Namer App',
         theme: ThemeData(
@@ -24,8 +25,13 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class MyAppState extends ChangeNotifier {
+class WordState extends ChangeNotifier {
   var current = WordPair.random();
+
+  void getNext() {
+    current = WordPair.random();
+    notifyListeners();
+  }
 }
 
 class MyHomePage extends StatelessWidget {
@@ -33,13 +39,20 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var appState = context.watch<MyAppState>();
+    var wordState = context.watch<WordState>();
 
     return Scaffold(
       body: Column(
+        crossAxisAlignment: .start,
         children: [
-          Text('A random idea:'),
-          Text(appState.current.asPascalCase),
+          Text('A random AWESOME idea'),
+          Text(wordState.current.asPascalCase),
+          ElevatedButton(
+            onPressed: () {
+              wordState.getNext();
+            },
+            child: Text('Next'),
+          ),
         ],
       ),
     );
