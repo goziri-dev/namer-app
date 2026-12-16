@@ -6,19 +6,23 @@ void main() {
   testWidgets('clicking Like toggles favorite', (tester) async {
     await tester.pumpWidget(const App());
 
-    expect(find.byIcon(Icons.favorite_outline), findsOneWidget);
-    expect(find.byIcon(Icons.favorite), findsNothing);
+    final likeButton = find.widgetWithText(ElevatedButton, 'Like');
+    Finder likeIcon(IconData icon) =>
+        find.descendant(of: likeButton, matching: find.byIcon(icon));
 
-    await tester.tap(find.text('Like'));
+    expect(likeIcon(Icons.favorite_outline), findsOneWidget);
+    expect(likeIcon(Icons.favorite), findsNothing);
+
+    await tester.tap(likeButton);
     await tester.pump();
 
-    expect(find.byIcon(Icons.favorite), findsOneWidget);
-    expect(find.byIcon(Icons.favorite_outline), findsNothing);
+    expect(likeIcon(Icons.favorite), findsOneWidget);
+    expect(likeIcon(Icons.favorite_outline), findsNothing);
 
-    await tester.tap(find.text('Like'));
+    await tester.tap(likeButton);
     await tester.pump();
 
-    expect(find.byIcon(Icons.favorite_outline), findsOneWidget);
-    expect(find.byIcon(Icons.favorite), findsNothing);
+    expect(likeIcon(Icons.favorite_outline), findsOneWidget);
+    expect(likeIcon(Icons.favorite), findsNothing);
   });
 }

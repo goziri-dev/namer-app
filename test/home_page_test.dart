@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:namer_app/features/favorites/favourites_state.dart';
 import 'package:namer_app/features/generate_word/word_state.dart';
-import 'package:namer_app/home_page.dart';
+import 'package:namer_app/pages/home/home_page.dart';
+import 'package:namer_app/pages/home/navigation_state.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -17,16 +18,27 @@ void main() {
         providers: [
           ChangeNotifierProvider<FavoritesState>.value(value: sessionState),
           ChangeNotifierProvider<WordState>.value(value: wordState),
+          ChangeNotifierProvider(create: (_) => NavigationState()),
         ],
-        child: const MaterialApp(home: MyHomePage()),
+        child: const MaterialApp(home: HomePage()),
       ),
     );
 
-    expect(find.byIcon(Icons.favorite_outline), findsOneWidget);
+    final likeButton = find.widgetWithText(ElevatedButton, 'Like');
+    expect(
+      find.descendant(
+        of: likeButton,
+        matching: find.byIcon(Icons.favorite_outline),
+      ),
+      findsOneWidget,
+    );
 
     sessionState.toggleFavoriteWord(wordState.current);
     await tester.pump();
 
-    expect(find.byIcon(Icons.favorite), findsOneWidget);
+    expect(
+      find.descendant(of: likeButton, matching: find.byIcon(Icons.favorite)),
+      findsOneWidget,
+    );
   });
 }
