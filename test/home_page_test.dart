@@ -4,7 +4,7 @@ import 'package:namer_app/features/favorites/favorites_states.dart';
 import 'package:namer_app/features/favorites/toggle_favorite_word.dart';
 import 'package:namer_app/features/generate_word/word_state.dart';
 import 'package:namer_app/pages/home/home_page.dart';
-import 'package:namer_app/pages/home/navigation_state.dart';
+import 'package:namer_app/pages/home/home_navigation_state.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -19,7 +19,7 @@ void main() {
         providers: [
           ChangeNotifierProvider<FavoritesState>.value(value: favoritesStates),
           ChangeNotifierProvider<WordState>.value(value: wordState),
-          ChangeNotifierProvider(create: (_) => NavigationState()),
+          ChangeNotifierProvider(create: (_) => HomeNavigationState()),
         ],
         child: const MaterialApp(home: HomePage()),
       ),

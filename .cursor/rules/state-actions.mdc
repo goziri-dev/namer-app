@@ -9,7 +9,7 @@ alwaysApply: false
 `ChangeNotifier` subclasses hold observable data only. Mutations live in top-level functions colocated with the feature.
 
 - Name the function and file after the verb (`toggleFavoriteWord` → `toggle_favorite_word.dart`, `getNextWord` → `get_next_word.dart`).
-- Name the state parameter after the notifier (`wordState`, `favoritesStates`, `navigationState`), not `state`.
+- Name the state parameter after the notifier (`wordState`, `favoritesStates`, `homeNavigationState`), not `state`.
 - Call `notifyListeners()` only when the state actually changed. Add `ignore_for_file` for `invalid_use_of_protected_member` and `invalid_use_of_visible_for_testing_member` on that file.
 - Do not put mutations back on the notifier.
 

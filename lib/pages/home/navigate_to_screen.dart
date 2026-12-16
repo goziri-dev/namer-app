@@ -1,19 +1,19 @@
 // ignore_for_file: invalid_use_of_protected_member, invalid_use_of_visible_for_testing_member
 
-import 'package:namer_app/pages/home/navigation_state.dart';
+import 'package:namer_app/pages/home/home_navigation_state.dart';
 
 void navigateToScreen({
-  required NavigationState navigationState,
+  required HomeNavigationState homeNavigationState,
   required int navigationScreenIndex,
 }) {
   if (navigationScreenIndex < 0 ||
-      navigationScreenIndex >= NavigationState.destinations.length) {
+      navigationScreenIndex >= HomeNavigationState.destinations.length) {
     return;
   }
 
-  final tab = NavigationState.destinations[navigationScreenIndex].tab;
-  if (navigationState.selected == tab) return;
+  final tab = HomeNavigationState.destinations[navigationScreenIndex].tab;
+  if (homeNavigationState.selected == tab) return;
 
-  navigationState.selected = tab;
-  navigationState.notifyListeners();
+  homeNavigationState.selected = tab;
+  homeNavigationState.notifyListeners();
 }

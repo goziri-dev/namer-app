@@ -20,7 +20,7 @@ class HomeDestination {
   final Widget screen;
 }
 
-class NavigationState extends ChangeNotifier {
+class HomeNavigationState extends ChangeNotifier {
   static const destinations = [
     HomeDestination(
       tab: HomeTab.generate,
