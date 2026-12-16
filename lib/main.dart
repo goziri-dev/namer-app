@@ -13,7 +13,10 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => WordState())],
+      providers: [
+        ChangeNotifierProvider(create: (_) => SessionState()),
+        ChangeNotifierProvider(create: (_) => WordState()),
+      ],
       child: MaterialApp(
         title: 'Namer App',
         theme: ThemeData(
@@ -22,6 +25,19 @@ class MyApp extends StatelessWidget {
         home: const MyHomePage(),
       ),
     );
+  }
+}
+
+class SessionState extends ChangeNotifier {
+  var favoriteWords = <WordPair>{};
+
+  void toggleFavorite(WordPair pair) {
+    if (favoriteWords.contains(pair)) {
+      favoriteWords.remove(pair);
+    } else {
+      favoriteWords.add(pair);
+    }
+    notifyListeners();
   }
 }
 
@@ -40,6 +56,8 @@ class MyHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var wordState = context.watch<WordState>();
+    var sessionState = context.watch<SessionState>();
+    final isFavorite = sessionState.favoriteWords.contains(wordState.current);
 
     return Scaffold(
       body: Center(
@@ -48,11 +66,26 @@ class MyHomePage extends StatelessWidget {
           children: [
             BigCard(pair: wordState.current),
             SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: () {
-                wordState.getNext();
-              },
-              child: Text('Next'),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () {
+                    sessionState.toggleFavorite(wordState.current);
+                  },
+                  icon: Icon(
+                    isFavorite ? Icons.favorite : Icons.favorite_outline,
+                  ),
+                  label: Text('Like'),
+                ),
+                SizedBox(width: 10),
+                ElevatedButton(
+                  onPressed: () {
+                    wordState.getNext();
+                  },
+                  child: Text('Next'),
+                ),
+              ],
             ),
           ],
         ),
