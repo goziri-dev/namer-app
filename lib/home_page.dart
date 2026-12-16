@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:namer_app/features/favorites/like_button.dart';
-import 'package:namer_app/features/generate_word/big_card.dart';
+import 'package:namer_app/features/generate_word/word_display_card.dart';
 import 'package:namer_app/features/generate_word/next_word_button.dart';
 import 'package:namer_app/features/generate_word/word_state.dart';
 import 'package:provider/provider.dart';
