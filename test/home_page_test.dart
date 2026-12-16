@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:namer_app/features/favorites/favourites_state.dart';
+import 'package:namer_app/features/favorites/favorites_states.dart';
+import 'package:namer_app/features/favorites/toggle_favorite_word.dart';
 import 'package:namer_app/features/generate_word/word_state.dart';
 import 'package:namer_app/pages/home/home_page.dart';
 import 'package:namer_app/pages/home/navigation_state.dart';
@@ -10,13 +11,13 @@ void main() {
   testWidgets('MyHomePage rebuilds after SessionState notifies', (
     tester,
   ) async {
-    final sessionState = FavoritesState();
+    final favoritesStates = FavoritesState();
     final wordState = WordState();
 
     await tester.pumpWidget(
       MultiProvider(
         providers: [
-          ChangeNotifierProvider<FavoritesState>.value(value: sessionState),
+          ChangeNotifierProvider<FavoritesState>.value(value: favoritesStates),
           ChangeNotifierProvider<WordState>.value(value: wordState),
           ChangeNotifierProvider(create: (_) => NavigationState()),
         ],
@@ -33,7 +34,10 @@ void main() {
       findsOneWidget,
     );
 
-    sessionState.toggleFavoriteWord(wordState.current);
+    toggleFavoriteWord(
+      favoritesStates: favoritesStates,
+      word: wordState.current,
+    );
     await tester.pump();
 
     expect(

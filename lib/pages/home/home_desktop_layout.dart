@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:namer_app/pages/home/navigation_state.dart';
+import 'package:namer_app/pages/home/navigate_to_screen.dart';
 import 'package:provider/provider.dart';
 
 class HomeDesktopLayout extends StatelessWidget {
@@ -14,7 +15,10 @@ class HomeDesktopLayout extends StatelessWidget {
         children: [
           NavigationRail(
             selectedIndex: navigation.selectedIndex,
-            onDestinationSelected: navigation.selectIndex,
+            onDestinationSelected: (index) => navigateToScreen(
+              navigationState: navigation,
+              navigationScreenIndex: index,
+            ),
             labelType: NavigationRailLabelType.all,
             destinations: [
               for (final destination in NavigationState.destinations)

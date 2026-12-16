@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:namer_app/features/generate_word/get_next_word.dart';
 import 'package:namer_app/features/generate_word/word_state.dart';
 import 'package:provider/provider.dart';
 
@@ -10,7 +11,7 @@ class NextWordButton extends StatelessWidget {
     final wordState = context.read<WordState>();
 
     return ElevatedButton(
-      onPressed: wordState.getNext,
+      onPressed: () => getNextWord(wordState: wordState),
       child: const Text('Next'),
     );
   }

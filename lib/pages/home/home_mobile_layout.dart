@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:namer_app/pages/home/navigation_state.dart';
+import 'package:namer_app/pages/home/navigate_to_screen.dart';
 import 'package:provider/provider.dart';
 
 class HomeMobileLayout extends StatelessWidget {
@@ -13,7 +14,10 @@ class HomeMobileLayout extends StatelessWidget {
       body: navigation.selectedScreen,
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigation.selectedIndex,
-        onDestinationSelected: navigation.selectIndex,
+        onDestinationSelected: (index) => navigateToScreen(
+          navigationState: navigation,
+          navigationScreenIndex: index,
+        ),
         destinations: [
           for (final destination in NavigationState.destinations)
             NavigationDestination(

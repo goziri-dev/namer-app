@@ -43,15 +43,4 @@ class NavigationState extends ChangeNotifier {
   int get selectedIndex => selected.index;
 
   Widget get selectedScreen => destinations[selectedIndex].screen;
-
-  void selectIndex(int index) {
-    if (index < 0 || index >= destinations.length) return;
-    select(destinations[index].tab);
-  }
-
-  void select(HomeTab tab) {
-    if (selected == tab) return;
-    selected = tab;
-    notifyListeners();
-  }
 }

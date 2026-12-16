@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:namer_app/features/favorites/favourites_state.dart';
+import 'package:namer_app/features/favorites/favorites_states.dart';
 import 'package:namer_app/features/generate_word/word_state.dart';
 import 'package:namer_app/pages/home/home_page.dart';
 import 'package:namer_app/pages/home/navigation_state.dart';

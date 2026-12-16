@@ -1,22 +1,23 @@
 import 'package:english_words/english_words.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:namer_app/features/favorites/favourites_state.dart';
+import 'package:namer_app/features/favorites/favorites_states.dart';
+import 'package:namer_app/features/favorites/toggle_favorite_word.dart';
 
 void main() {
   test('SessionState notifies listeners after toggleFavorite', () {
-    final sessionState = FavoritesState();
+    final favoritesStates = FavoritesState();
     var notifyCount = 0;
-    sessionState.addListener(() => notifyCount++);
+    favoritesStates.addListener(() => notifyCount++);
 
     final pair = WordPair('first', 'second');
-    sessionState.toggleFavoriteWord(pair);
+    toggleFavoriteWord(favoritesStates: favoritesStates, word: pair);
 
     expect(notifyCount, 1);
-    expect(sessionState.words, contains(pair));
+    expect(favoritesStates.words, contains(pair));
 
-    sessionState.toggleFavoriteWord(pair);
+    toggleFavoriteWord(favoritesStates: favoritesStates, word: pair);
 
     expect(notifyCount, 2);
-    expect(sessionState.words.contains(pair), isFalse);
+    expect(favoritesStates.words.contains(pair), isFalse);
   });
 }
