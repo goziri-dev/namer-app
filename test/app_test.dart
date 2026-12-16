@@ -4,7 +4,7 @@ import 'package:namer_app/app.dart';
 
 void main() {
   testWidgets('App shows Like and Next', (tester) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const App());
 
     expect(find.text('Like'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);

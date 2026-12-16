@@ -4,7 +4,7 @@ import 'package:namer_app/app.dart';
 
 void main() {
   testWidgets('clicking Like toggles favorite', (tester) async {
-    await tester.pumpWidget(const MyApp());
+    await tester.pumpWidget(const App());
 
     expect(find.byIcon(Icons.favorite_outline), findsOneWidget);
     expect(find.byIcon(Icons.favorite), findsNothing);

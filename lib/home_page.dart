@@ -17,7 +17,7 @@ class MyHomePage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            BigCard(pair: wordState.current),
+            WordDisplayCard(pair: wordState.current),
             const SizedBox(height: 10),
             Row(
               mainAxisSize: MainAxisSize.min,

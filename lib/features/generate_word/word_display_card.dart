@@ -1,8 +1,8 @@
 import 'package:english_words/english_words.dart';
 import 'package:material_ui/material_ui.dart';
 
-class BigCard extends StatelessWidget {
-  const BigCard({super.key, required this.pair});
+class WordDisplayCard extends StatelessWidget {
+  const WordDisplayCard({super.key, required this.pair});
 
   final WordPair pair;
 
